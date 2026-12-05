@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAS Ganjil Bahasa Indonesia Kelas IV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#172033}
+.container{max-width:950px;margin:25px auto;padding:0 15px}
+.header{background:#102a43;border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;justify-content:center;gap:25px;padding:18px 25px;border-bottom:4px solid #d4af37}
+.logo-img{width:72px;height:72px;object-fit:contain;flex-shrink:0}
+.header-title{text-align:center;flex:1;color:white}
+.header-title h1{margin:0;font-size:22px;letter-spacing:.5px}
+.header-title h2{margin:6px 0;font-size:18px;font-weight:bold}
+.header-title p{margin:0;font-size:14px;color:#e8edf3}
+.card{background:white;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.welcome{text-align:center}.welcome h2{margin-top:0;color:#102a43}#welcomeName{color:#1769aa}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.info-box{background:#f3f6fa;border:1px solid #e1e7ee;border-radius:12px;padding:15px;text-align:center}
+.info-box strong{display:block;font-size:24px;color:#102a43}.info-box span{font-size:13px;color:#666}
+.status-jadwal{background:#e8f1fb;border:1px solid #bcd6f0;border-radius:10px;padding:12px 15px;margin:15px 0;font-size:14px;line-height:1.5;text-align:center}
+.form-group{margin-bottom:17px}.form-group label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd5df;border-radius:9px;font-size:15px;font-family:inherit}
+input[readonly],select:disabled{background:#f1f3f5;color:#333}
+.btn{border:none;padding:13px 25px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+.btn-primary{background:#102a43;color:white}.btn-primary:hover{background:#0b2033}
+.btn-success{background:#18794e;color:white}.btn-success:hover{background:#12613e}
+.btn:disabled{background:#9aa5b1;cursor:not-allowed}
+.progress-area{margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.timer{font-size:20px;font-weight:bold;color:#102a43;background:#f3f6fa;border:1px solid #d6dfe8;border-radius:9px;padding:6px 14px;font-variant-numeric:tabular-nums}
+.timer.kritis{color:#c0392b;border-color:#e6b0aa;background:#fdedec}
+.progress-info{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.progress-bar{width:100%;height:9px;background:#dce3ea;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#102a43;transition:.3s}
+.bacaan{background:#fdf8e8;border:1px solid #ecdca3;border-radius:12px;padding:18px;margin-bottom:17px;line-height:1.7}
+.placeholder{background:#fff3cd;border:1px dashed #d9a400;border-radius:8px;padding:12px;margin:10px 0;color:#664d03;font-style:italic}
+.question{background:#f8fafc;border:1px solid #e0e6ed;border-radius:12px;padding:18px;margin-bottom:17px}
+.question-title{font-weight:bold;margin-bottom:13px;line-height:1.7}
+.petunjuk{font-size:14px;color:#555;margin:0 0 12px}
+.option{display:block;padding:9px 10px;margin:5px 0;border-radius:7px;cursor:pointer;line-height:1.5}
+.option:hover{background:#edf2f7}.option input{width:auto;margin-right:8px}
+.result-box{text-align:center}.score{font-size:55px;font-weight:bold;color:#102a43;margin:10px 0}
+.result-detail{background:#f4f7fa;border-radius:12px;padding:18px;margin-top:20px}.result-detail p{margin:8px 0}
+.review-item{border:1px solid #dce3ea;border-radius:10px;padding:15px;margin-bottom:12px}
+.correct{color:#18794e;font-weight:bold}.wrong{color:#c0392b;font-weight:bold}
+.page{display:none}.page.active{display:block}
+@media(max-width:650px){
+.container{margin-top:10px}.brand{gap:8px;padding:15px 10px}.logo-img{width:55px;height:55px}
+.header-title h1{font-size:15px}.header-title h2{font-size:13px}.header-title p{font-size:10px}
+.info-grid{grid-template-columns:1fr}.card{padding:18px}
+}
+#securityWarning{
+  display:none;position:fixed;left:50%;top:18px;transform:translateX(-50%);
+  z-index:99998;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;
+  border-radius:12px;padding:13px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18);
+  width:min(92%,520px);text-align:center;font-weight:bold;line-height:1.4;
+}
+</style>
+</head>
+<body>
+
+<div id="securityWarning">⚠️ Jangan keluar dari halaman ujian. Jika kamu keluar lagi, ujian akan dikunci.</div>
+
+<div class="container">
+
+<div class="header">
+<div class="brand">
+<img src="logo-lamongan.png" class="logo-img" alt="Logo Lamongan">
+<div class="header-title">
+<h1>SUMATIF AKHIR SEMESTER GANJIL</h1>
+<h2>SDN 1 SENDANGREJO</h2>
+<p>TAHUN PELAJARAN 2026/2027</p>
+</div>
+<img src="logo-sekolah.png" class="logo-img" alt="Logo SDN 1 Sendangrejo">
+</div>
+</div>
+
+<!-- HALAMAN MULAI -->
+<div id="startPage" class="page active">
+<div class="card welcome">
+<h2>Selamat Datang, <span id="welcomeName">Peserta Didik!</span></h2>
+<p>Silakan pilih nomor absen untuk melanjutkan ujian.</p>
+</div>
+<div class="card">
+<div class="info-grid">
+<div class="info-box"><strong>20</strong><span>Pilihan Ganda</span></div>
+<div class="info-box"><strong>5</strong><span>PG Kompleks</span></div>
+<div class="info-box"><strong>5</strong><span>Uraian</span></div>
+</div>
+
+<div class="status-jadwal" id="statusJadwal">Memuat jadwal...</div>
+
+<div class="form-group">
+<label for="absen">No. Absen</label>
+<select id="absen" onchange="pilihAbsen()">
+<option value="">-- Pilih No. Absen --</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+<option value="4">4</option><option value="5">5</option><option value="6">6</option>
+<option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="nama">Nama Lengkap</label>
+<input type="text" id="nama" readonly placeholder="Nama akan muncul otomatis">
+</div>
+
+<div class="form-group">
+<label for="kelas">Kelas / Fase</label>
+<select id="kelas" disabled><option value="IV / B">IV / B</option></select>
+</div>
+
+<div class="form-group">
+<label for="mapel">Mata Pelajaran</label>
+<select id="mapel" disabled><option value="Bahasa Indonesia">Bahasa Indonesia</option></select>
+</div>
+
+<div style="text-align:center;margin-top:25px;">
+<button id="btnMulai" class="btn btn-primary" onclick="mulaiUjian()">MULAI UJIAN</button>
+</div>
+</div>
+</div>
+
+<!-- HALAMAN UJIAN -->
+<div id="examPage" class="page">
+<div class="card">
+<div class="progress-area">
+<div class="progress-top">
+<span style="font-size:14px;color:#555">Sisa waktu</span>
+<div class="timer" id="timer">01:30:00</div>
+</div>
+<div class="progress-info">
+<span id="progressText">0 / 30 soal terjawab</span><span>Progress</span>
+</div>
+<div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+</div>
+
+<form id="examForm" onsubmit="return false">
+
+<h2>I. Pilihan Ganda</h2>
+<p class="petunjuk">Pilihlah satu jawaban yang paling benar!</p>
+
+<div class="bacaan">
+[Teks cerita untuk soal 1–3 belum dimasukkan. Tempel teks cerita di sini.]
+</div>
+
+<div class="question"><div class="question-title">
+1. Dalam teks cerita tersebut diperankan oleh dua tokoh yaitu ....
+</div>
+<label class="option"><input type="radio" name="q1" value="A">A. Aku dan Ibuku</label>
+<label class="option"><input type="radio" name="q1" value="B">B. Cici dan Ibunya</label>
+<label class="option"><input type="radio" name="q1" value="C">C. Cici dan Citra</label>
+<label class="option"><input type="radio" name="q1" value="D">D. Citra dan Ibunya</label>
+</div>
+
+<div class="question"><div class="question-title">
+2. Sifat tokoh aku adalah ....
+</div>
+<label class="option"><input type="radio" name="q2" value="A">A. Ramah</label>
+<label class="option"><input type="radio" name="q2" value="B">B. Setia kawan</label>
+<label class="option"><input type="radio" name="q2" value="C">C. Pemberani</label>
+<label class="option"><input type="radio" name="q2" value="D">D. Tidak percaya diri</label>
+</div>
+
+<div class="question"><div class="question-title">
+3. Permasalahan yang dialami tokoh aku adalah ....
+</div>
+<label class="option"><input type="radio" name="q3" value="A">A. Takut kalah dalam lomba tari</label>
+<label class="option"><input type="radio" name="q3" value="B">B. Tidak dapat menghafal gerakan tari</label>
+<label class="option"><input type="radio" name="q3" value="C">C. Datang terlambat saat akan mengikuti lomba tari</label>
+<label class="option"><input type="radio" name="q3" value="D">D. Takut tidak dapat menari dengan baik dalam lomba</label>
+</div>
+
+<div class="question"><div class="question-title">
+4. Kalimat yang terdiri dari subjek, predikat, dan objek disebut kalimat ....
+</div>
+<label class="option"><input type="radio" name="q4" value="A">A. Intrasitif</label>
+<label class="option"><input type="radio" name="q4" value="B">B. Transitif</label>
+<label class="option"><input type="radio" name="q4" value="C">C. Deskriptif</label>
+<label class="option"><input type="radio" name="q4" value="D">D. Naratif</label>
+</div>
+
+<div class="question"><div class="question-title">
+5. Kalimat berikut ini yang termasuk kalimat intransitif adalah ....
+</div>
+<label class="option"><input type="radio" name="q5" value="A">A. Rani berjalan kaki</label>
+<label class="option"><input type="radio" name="q5" value="B">B. Kakak menyiram bunga</label>
+<label class="option"><input type="radio" name="q5" value="C">C. Ayah membaca koran</label>
+<label class="option"><input type="radio" name="q5" value="D">D. Adik menulis surat</label>
+</div>
+
+<div class="question"><div class="question-title">
+6. Kegiatan bertukar pikiran atau meminta pertimbangan untuk memutuskan sesuatu sering disebut ....
+</div>
+<label class="option"><input type="radio" name="q6" value="A">A. Cita-cita</label>
+<label class="option"><input type="radio" name="q6" value="B">B. Rekreasi</label>
+<label class="option"><input type="radio" name="q6" value="C">C. Konsultasi</label>
+<label class="option"><input type="radio" name="q6" value="D">D. Hobi</label>
+</div>
+
+<div class="bacaan">
+<p>Monumen Nasional atau yang populer disingkat dengan Monas atau Tugu Monas adalah monumen peringatan setinggi 132 meter (433 kaki) yang didirikan untuk mengenang perlawanan dan perjuangan rakyat Indonesia untuk merebut kemerdekaan dari pemerintahan kolonial Hindia Belanda.</p>
+<p>Pembangunan monumen ini dimulai pada tanggal 17 Agustus 1961 di bawah perintah Presiden Sukarno dan dibuka untuk umum pada tanggal 12 Juli 1975. Tugu ini dimahkotai lidah api yang dilapisi lembaran emas yang melambangkan semangat perjuangan yang menyala-nyala. Monumen Nasional terletak tepat di tengah Lapangan Medan Merdeka, Jakarta Pusat.</p>
+<p>Di bagian dasar monumen pada kedalaman 3 meter di bawah permukaan tanah, terdapat Museum Sejarah Nasional Indonesia. Ruang besar Museum Sejarah Perjuangan Nasional dengan ukuran luas 80 × 80 meter, dapat menampung pengunjung sekitar 500 orang. Ruangan besar berlapis marmer ini terdapat 48 diorama pada keempat sisinya dan tiga diorama di tengah, sehingga menjadi total 51 diorama.</p>
+<p>Diorama ini menampilkan sejarah Indonesia sejak masa pra sejarah hingga masa Orde Baru. Diorama ini dimulai dari sudut timur laut bergerak searah jarum jam menelusuri perjalanan sejarah Indonesia; mulai masa pra sejarah, masa kemaharajaan kuno seperti Sriwijaya dan Majapahit, disusul masa penjajahan bangsa Eropa yang disusul perlawanan para pahlawan nasional pra kemerdekaan melawan VOC dan pemerintah Hindia Belanda.</p>
+<p><em>Bacalah teks di atas dengan cermat untuk menjawab soal nomor 7 dan 8!</em></p>
+</div>
+
+<div class="question"><div class="question-title">
+7. Ide pokok paragraf pertama dari teks di atas adalah ....
+</div>
+<label class="option"><input type="radio" name="q7" value="A">A. Perjuangan rakyat Indonesia melawan Jepang</label>
+<label class="option"><input type="radio" name="q7" value="B">B. Kemerdekaan Negara Kesatuan Republik Indonesia</label>
+<label class="option"><input type="radio" name="q7" value="C">C. Perjuangan rakyat Indonesia merebut kemerdekaan dari Belanda</label>
+<label class="option"><input type="radio" name="q7" value="D">D. Kehidupan orang-orang Jakarta pada zaman dahulu</label>
+</div>
+
+<div class="question"><div class="question-title">
+8. Bagian dari Monas yang melambangkan semangat perjuangan yang menyala-nyala adalah ....
+</div>
+<label class="option"><input type="radio" name="q8" value="A">A. Tiang yang menjulang tinggi</label>
+<label class="option"><input type="radio" name="q8" value="B">B. Lidah api yang dilapisi emas</label>
+<label class="option"><input type="radio" name="q8" value="C">C. Dasar penyangga yang kokoh</label>
+<label class="option"><input type="radio" name="q8" value="D">D. Bendera merah putih yang mengelilingi</label>
+</div>
+
+<div class="question"><div class="question-title">
+9. Ibu meminta Budi mengambilkan kunci rapat di laci meja, karena pintu pagar tidak tertutup rapat. Makna kata <b>rapat</b> yang kedua pada kalimat tersebut adalah ....
+</div>
+<label class="option"><input type="radio" name="q9" value="A">A. Pertemuan untuk membahas sesuatu</label>
+<label class="option"><input type="radio" name="q9" value="B">B. Tidak renggang atau tertutup penuh</label>
+<label class="option"><input type="radio" name="q9" value="C">C. Berdekatan dan berdesak-desakan</label>
+<label class="option"><input type="radio" name="q9" value="D">D. Sangat rahasia dan tersembunyi</label>
+</div>
+
+<div class="question"><div class="question-title">
+10. Adit meniup terompet saat perayaan tahun baru.<br><br>
+Kata <b>meniup</b> berasal dari kata dasar ....
+</div>
+<label class="option"><input type="radio" name="q10" value="A">A. Tiup</label>
+<label class="option"><input type="radio" name="q10" value="B">B. Niup</label>
+<label class="option"><input type="radio" name="q10" value="C">C. Siup</label>
+<label class="option"><input type="radio" name="q10" value="D">D. Meniupkan</label>
+</div>
+
+<div class="question"><div class="question-title">
+11. Perhatikan kalimat berikut!<br><br>
+Kalimat 1: Dona membuka pintu gerbang rumah.<br>
+Kalimat 2: Anjing tetangga memasuki rumah.<br><br>
+Konjungsi (kata hubung) yang tepat untuk menggabungkan dua kalimat di atas menjadi satu kalimat majemuk adalah ....
+</div>
+<label class="option"><input type="radio" name="q11" value="A">A. Sehingga</label>
+<label class="option"><input type="radio" name="q11" value="B">B. Tetapi</label>
+<label class="option"><input type="radio" name="q11" value="C">C. Dan</label>
+<label class="option"><input type="radio" name="q11" value="D">D. Maka</label>
+</div>
+
+<div class="question"><div class="question-title">
+12. "Rani tidak masuk sekolah hari ini ........ ia sedang demam tinggi."<br><br>
+Kata hubung (konjungsi) yang tepat untuk melengkapi kalimat majemuk tersebut adalah ....
+</div>
+<label class="option"><input type="radio" name="q12" value="A">A. tetapi</label>
+<label class="option"><input type="radio" name="q12" value="B">B. atau</label>
+<label class="option"><input type="radio" name="q12" value="C">C. karena</label>
+<label class="option"><input type="radio" name="q12" value="D">D. lalu</label>
+</div>
+
+<div class="question"><div class="question-title">
+13. Perhatikan gambar di bawah ini!<br><br>
+Rambu-rambu yang berisi perintah wajib bagi pengguna jalan, misalnya petunjuk tempat menyeberang untuk pejalan kaki. Rambu-rambu yang dimaksud adalah nomor ....
+</div>
+<div class="placeholder">[Gambar rambu-rambu nomor 1–4 belum dimasukkan. Tempel gambar di sini.]</div>
+<label class="option"><input type="radio" name="q13" value="A">A. 4</label>
+<label class="option"><input type="radio" name="q13" value="B">B. 3</label>
+<label class="option"><input type="radio" name="q13" value="C">C. 2</label>
+<label class="option"><input type="radio" name="q13" value="D">D. 1</label>
+</div>
+
+<div class="question"><div class="question-title">
+14. Perhatikan paragraf berikut!<br><br>
+Alat transportasi di sungai antara lain sampan, perahu cepat, atau kapal. Perahu cepat menjadi alat transportasi terbaik karena dapat bergerak dengan cepat. Bentuk perahunya juga menarik meskipun tidak banyak dapat mengangkut penumpang. Penumpang akan merasa nyaman karena tidak mudah terombang-ambing arus sungai. Mereka hanya perlu duduk manis karena perahu sudah digerakkan oleh mesin.<br><br>
+Paragraf di atas termasuk paragraf ....
+</div>
+<label class="option"><input type="radio" name="q14" value="A">A. Narasi</label>
+<label class="option"><input type="radio" name="q14" value="B">B. Deskripsi</label>
+<label class="option"><input type="radio" name="q14" value="C">C. Persuasif</label>
+<label class="option"><input type="radio" name="q14" value="D">D. Argumentasi</label>
+</div>
+
+<div class="question"><div class="question-title">
+15. Apabila kata <b>rantai</b> diberi awalan <i>ber-</i> maka akan menjadi ....
+</div>
+<label class="option"><input type="radio" name="q15" value="A">A. Berrantai</label>
+<label class="option"><input type="radio" name="q15" value="B">B. Berantai</label>
+<label class="option"><input type="radio" name="q15" value="C">C. Berantaikan</label>
+<label class="option"><input type="radio" name="q15" value="D">D. Berantakan</label>
+</div>
+
+<div class="question"><div class="question-title">
+16. Berikut ini yang merupakan salah satu ciri-ciri teks deskripsi adalah ....
+</div>
+<label class="option"><input type="radio" name="q16" value="A">A. Melibatkan panca indra untuk menggambarkan ciri fisik atau suasana objek</label>
+<label class="option"><input type="radio" name="q16" value="B">B. Memiliki struktur komplikasi, orientasi, dan resolusi</label>
+<label class="option"><input type="radio" name="q16" value="C">C. Selalu menggunakan alur cerita mundur dengan konflik yang menegangkan</label>
+<label class="option"><input type="radio" name="q16" value="D">D. Berisi dialog interaktif antara dua orang atau lebih</label>
+</div>
+
+<div class="bacaan">
+<p>Bacalah teks berikut dengan cermat untuk menjawab soal nomor 17 dan 18!</p>
+<p>Sampah plastik menjadi salah satu ancaman terbesar bagi ekosistem laut saat ini. Material plastik sangat sulit terurai secara alami dan membutuhkan waktu ratusan tahun untuk hancur sepenuhnya. Pecahan plastik kecil atau mikroplastik yang tertelan oleh biota laut dapat menyebabkan kematian massal serta merusak rantai makanan di lautan. Oleh karena itu, pengurangan penggunaan plastik sekali pakai sangat mendesak untuk dilakukan.</p>
+</div>
+
+<div class="question"><div class="question-title">
+17. Ide pokok dari paragraf di atas adalah ....
+</div>
+<label class="option"><input type="radio" name="q17" value="A">A. Material plastik membutuhkan waktu ratusan tahun untuk hancur.</label>
+<label class="option"><input type="radio" name="q17" value="B">B. Sampah plastik adalah ancaman besar bagi ekosistem laut.</label>
+<label class="option"><input type="radio" name="q17" value="C">C. Mikroplastik tertelan oleh berbagai biota laut.</label>
+<label class="option"><input type="radio" name="q17" value="D">D. Pengurangan plastik sekali pakai sangat mendesak.</label>
+</div>
+
+<div class="question"><div class="question-title">
+18. Kalimat yang merupakan ide pendukung dalam paragraf tersebut adalah ....
+</div>
+<label class="option"><input type="radio" name="q18" value="A">A. Sampah plastik menjadi salah satu ancaman terbesar bagi ekosistem laut saat ini.</label>
+<label class="option"><input type="radio" name="q18" value="B">B. Oleh karena itu, pengurangan penggunaan plastik sekali pakai sangat mendesak untuk dilakukan.</label>
+<label class="option"><input type="radio" name="q18" value="C">C. Material plastik sangat sulit terurai secara alami dan membutuhkan waktu ratusan tahun untuk hancur sepenuhnya.</label>
+<label class="option"><input type="radio" name="q18" value="D">D. Ekosistem laut terganggu oleh aktivitas manusia.</label>
+</div>
+
+<div class="question"><div class="question-title">
+19. Kegiatan tanya jawab antara dua orang atau lebih untuk mendapatkan informasi atau data tertentu disebut ....
+</div>
+<label class="option"><input type="radio" name="q19" value="A">A. Diskusi</label>
+<label class="option"><input type="radio" name="q19" value="B">B. Pidato</label>
+<label class="option"><input type="radio" name="q19" value="C">C. Wawancara</label>
+<label class="option"><input type="radio" name="q19" value="D">D. Deklamasi</label>
+</div>
+
+<div class="question"><div class="question-title">
+20. Hal-hal berikut yang <b>tidak boleh</b> dilakukan pewawancara saat sedang melakukan wawancara adalah ....
+</div>
+<label class="option"><input type="radio" name="q20" value="A">A. Menghormati petunjuk narasumber</label>
+<label class="option"><input type="radio" name="q20" value="B">B. Mengambil kesimpulan dari hasil wawancara</label>
+<label class="option"><input type="radio" name="q20" value="C">C. Mendengarkan pendapat dan informasi dari narasumber</label>
+<label class="option"><input type="radio" name="q20" value="D">D. Meminta narasumber mengulangi jawaban</label>
+</div>
+
+<h2>II. Pilihan Ganda Kompleks</h2>
+<p class="petunjuk">Pilihlah dua atau lebih jawaban yang benar dengan memberi tanda centang (✓)!</p>
+
+<div class="question"><div class="question-title">
+21. Manakah yang termasuk kalimat transitif?
+</div>
+<label class="option"><input type="checkbox" name="q21" value="A">A. Adik menendang bola di halaman rumah</label>
+<label class="option"><input type="checkbox" name="q21" value="B">B. Ibu sedang memasak di dapur</label>
+<label class="option"><input type="checkbox" name="q21" value="C">C. Budi bermain di lapangan</label>
+<label class="option"><input type="checkbox" name="q21" value="D">D. Ayah membaca koran di teras pagi hari</label>
+</div>
+
+<div class="question"><div class="question-title">
+22. Manakah kalimat yang menggunakan kata bermakna denotatif (makna sebenarnya)?
+</div>
+<label class="option"><input type="checkbox" name="q22" value="A">A. Rani hanya bisa gigit jari karena tidak kebagian tiket pertunjukan</label>
+<label class="option"><input type="checkbox" name="q22" value="B">B. Adik menggigit jari karena tidak sengaja terjepit pintu</label>
+<label class="option"><input type="checkbox" name="q22" value="C">C. Kakek sedang menanam bunga melati di halaman belakang rumah</label>
+<label class="option"><input type="checkbox" name="q22" value="D">D. Sinta menjadi bunga desa karena parasnya yang cantik dan ramah</label>
+</div>
+
+<div class="question"><div class="question-title">
+23. Kalimat yang menggunakan kata berimbuhan awalan <i>me-</i> dengan penulisan yang tepat adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q23" value="A">A. Ibu sedang memotong sayuran di dapur untuk makan siang</label>
+<label class="option"><input type="checkbox" name="q23" value="B">B. Kakak rajin mensapu halaman rumah setiap pagi hari</label>
+<label class="option"><input type="checkbox" name="q23" value="C">C. Ayah sedang mencuci sepeda motor di teras rumah</label>
+<label class="option"><input type="checkbox" name="q23" value="D">D. Adik belajar mentulis huruf tegak bersambung di buku halus</label>
+</div>
+
+<div class="question"><div class="question-title">
+24. Kalimat yang menggunakan kata berimbuhan awalan <i>ber-</i> dengan penulisan tidak tepat adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q24" value="A">A. Paman mulai berternak ikan lele di kolam belakang rumah</label>
+<label class="option"><input type="checkbox" name="q24" value="B">B. Para siswa bercermin pada kesalahan masa lalu untuk menjadi lebih baik</label>
+<label class="option"><input type="checkbox" name="q24" value="C">C. Kakek sedang bekerja bakti membersikan selokan bersama warga</label>
+<label class="option"><input type="checkbox" name="q24" value="D">D. Adik sangat senang belajar membaca buku cerita bergambar</label>
+</div>
+
+<div class="question"><div class="question-title">
+25. Sikap yang harus diterapkan oleh seorang pewawancara saat kegiatan wawancara berlangsung adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q25" value="A">A. Memotong pembicaraan narasumber agar waktu lebih hemat</label>
+<label class="option"><input type="checkbox" name="q25" value="B">B. Mendengarkan penjelasan narasumber dengan seksama dan penuh perhatian</label>
+<label class="option"><input type="checkbox" name="q25" value="C">C. Menggunakan bahasa yang santun, jelas, dan mudah dipahami</label>
+<label class="option"><input type="checkbox" name="q25" value="D">D. Tidak mencatat poin-poin penting yang disampaikan</label>
+</div>
+
+<h2>III. Uraian</h2>
+<p class="petunjuk">Jawablah pertanyaan berikut dengan jelas dan lengkap!</p>
+
+<div class="question"><div class="question-title">
+26. Jelaskan perbedaan antara kalimat transitif dan intransitif!
+</div><textarea name="q26" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+27. Jelaskan yang dimaksud dengan homonim!
+</div><textarea name="q27" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+28. Sebutkan ciri-ciri paragraf argumentasi!
+</div><textarea name="q28" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+29. Sebutkan langkah-langkah persiapan untuk melakukan wawancara!
+</div><textarea name="q29" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+30. Apa saja isi dari laporan hasil wawancara? Coba sebutkan!
+</div><textarea name="q30" rows="5"></textarea></div>
+
+<div style="text-align:center;margin-top:30px;">
+<button type="button" class="btn btn-success" onclick="kumpulkanUjian()">KUMPULKAN JAWABAN</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- HALAMAN HASIL -->
+<div id="resultPage" class="page">
+<div class="card result-box">
+<h2>Ujian Selesai 🎉</h2>
+<p id="resultName"></p>
+<div class="score" id="finalScore">0</div>
+<p>Nilai sementara (PG + PG Kompleks)</p>
+<div class="result-detail">
+<p><strong>Pilihan Ganda:</strong> <span id="pgBenar"></span> / 20 benar &nbsp;→&nbsp; <span id="nilaiPG"></span> / 60</p>
+<p><strong>PG Kompleks:</strong> <span id="pgkNilai"></span> / 20</p>
+<p><strong>Uraian:</strong> dinilai oleh guru</p>
+</div>
+</div>
+<div class="card"><h2>Review Jawaban</h2><div id="review"></div></div>
+</div>
+
+</div>
+
+<script>
+const FORMSPREE_ENDPOINT="https://formspree.io/f/meakqqwe";
+const PASSWORD_GURU="adjiii";
+
+// Jadwal: Senin, 7 Desember 2026, 10.00–11.30 WIB
+const BUKA_UJIAN=new Date("2026-12-07T10:00:00+07:00");
+const TUTUP_UJIAN=new Date("2026-12-07T11:30:00+07:00");
+const DURASI_MS=90*60*1000;
+
+const siswa={
+"1":"Achmad Naufal Putra Yulianto",
+"2":"Aldo Syarul Ramdhan",
+"3":"Danish Raffa Faizan",
+"4":"Fabian Arrafif",
+"5":"Meli Anggraini",
+"6":"Muhammad Daffa Al Baihaqi",
+"7":"Nadhira Azkadina Putri",
+"8":"Nur Azizah",
+"9":"Raffasya Ali Alfarizqi",
+"10":"Assyfa Putri Zahrany"
+};
+
+const kunciPG={
+q1:"C",q2:"D",q3:"D",q4:"B",q5:"A",q6:"C",q7:"C",q8:"B",q9:"B",q10:"A",
+q11:"A",q12:"C",q13:"C",q14:"D",q15:"B",q16:"A",q17:"B",q18:"C",q19:"C",q20:"D"
+};
+
+const kunciPGK={
+q21:["A","D"],q22:["B","C"],q23:["A","C"],q24:["A","C"],q25:["B","C"]
+};
+
+let absenAktif="";
+let ujianAktif=false;
+let ujianTerkunci=false;
+let sedangMengumpulkan=false;
+let pelanggaranKeluar=0;
+let deadline=0;
+let timerId=null;
+
+/* ---------- penyimpanan lokal (aman bila diblokir) ---------- */
+function kunciLS(jenis,absen){return `sas_${jenis}_${absen}`}
+function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ambil(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function hapus(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- jadwal ---------- */
+function tampilkanStatusJadwal(){
+  const el=document.getElementById("statusJadwal");
+  const now=Date.now();
+  if(now<BUKA_UJIAN.getTime()){
+    el.textContent="Ujian belum dibuka. Dibuka Senin, 7 Desember 2026 pukul 10.00 WIB.";
+  }else if(now>=TUTUP_UJIAN.getTime()){
+    el.textContent="Waktu ujian sudah ditutup (pukul 11.30 WIB).";
+  }else{
+    el.textContent="Ujian sedang berlangsung. Durasi 90 menit, paling lambat selesai pukul 11.30 WIB.";
+  }
+}
+
+function pilihAbsen(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama");
+  const welcome=document.getElementById("welcomeName");
+  if(absen&&siswa[absen]){nama.value=siswa[absen];welcome.textContent=siswa[absen]}
+  else{nama.value="";welcome.textContent="Peserta Didik!"}
+  tampilkanStatusJadwal();
+}
+
+/* ---------- membaca & menyimpan jawaban ---------- */
+function getJawaban(i){
+  const form=document.getElementById("examForm");
+  if(i<=20){
+    const c=form.querySelector(`input[name="q${i}"]:checked`);
+    return c?c.value:"";
+  }
+  if(i<=25){
+    return Array.from(form.querySelectorAll(`input[name="q${i}"]:checked`)).map(e=>e.value);
+  }
+  return form.querySelector(`textarea[name="q${i}"]`).value;
+}
+
+function sudahDijawab(i){
+  const j=getJawaban(i);
+  if(Array.isArray(j))return j.length>0;
+  return String(j).trim()!=="";
+}
+
+function updateProgress(){
+  let answered=0;
+  for(let i=1;i<=30;i++)if(sudahDijawab(i))answered++;
+  document.getElementById("progressText").textContent=`${answered} / 30 soal terjawab`;
+  document.getElementById("progressFill").style.width=(answered/30*100)+"%";
+}
+
+function simpanJawaban(){
+  if(!absenAktif)return;
+  const data={};
+  for(let i=1;i<=30;i++)data[`q${i}`]=getJawaban(i);
+  simpan(kunciLS("jawab",absenAktif),JSON.stringify(data));
+}
+
+function pulihkanJawaban(absen){
+  const raw=ambil(kunciLS("jawab",absen));
+  if(!raw)return;
+  let data;
+  try{data=JSON.parse(raw)}catch(e){return}
+  const form=document.getElementById("examForm");
+  for(let i=1;i<=20;i++){
+    if(data[`q${i}`]){
+      const el=form.querySelector(`input[name="q${i}"][value="${data[`q${i}`]}"]`);
+      if(el)el.checked=true;
+    }
+  }
+  for(let i=21;i<=25;i++){
+    if(Array.isArray(data[`q${i}`])){
+      data[`q${i}`].forEach(v=>{
+        const el=form.querySelector(`input[name="q${i}"][value="${v}"]`);
+        if(el)el.checked=true;
+      });
+    }
+  }
+  for(let i=26;i<=30;i++){
+    const ta=form.querySelector(`textarea[name="q${i}"]`);
+    if(ta&&typeof data[`q${i}`]==="string")ta.value=data[`q${i}`];
+  }
+}
+
+function onJawabanBerubah(){
+  if(!ujianAktif)return;
+  updateProgress();
+  simpanJawaban();
+}
+
+/* ---------- mulai ujian ---------- */
+function mulaiUjian(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama").value;
+  if(!absen){alert("Silakan pilih No. Absen terlebih dahulu.");return}
+  if(!nama){alert("Nama belum muncul.");return}
+
+  absenAktif=absen;
+
+  if(ambil(kunciLS("selesai",absen))){
+    alert("Kamu sudah mengumpulkan ujian ini. Ujian tidak dapat diulang.");
+    return;
+  }
+
+  const now=Date.now();
+  let mulai=Number(ambil(kunciLS("mulai",absen))||0);
+  if(!mulai){
+    if(now<BUKA_UJIAN.getTime()){alert("Ujian belum dibuka.");return}
+    if(now>=TUTUP_UJIAN.getTime()){alert("Waktu ujian sudah ditutup.");return}
+    mulai=now;
+    simpan(kunciLS("mulai",absen),String(mulai));
+  }
+
+  deadline=Math.min(mulai+DURASI_MS,TUTUP_UJIAN.getTime());
+  pelanggaranKeluar=Number(ambil(kunciLS("pelanggaran",absen))||0);
+  ujianTerkunci=ambil(kunciLS("kunci",absen))==="1";
+
+  pulihkanJawaban(absen);
+
+  document.getElementById("startPage").classList.remove("active");
+  document.getElementById("examPage").classList.add("active");
+  ujianAktif=true;
+  if(ujianTerkunci)kunciUjian(true);
+  updateProgress();
+  mulaiTimer();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- timer ---------- */
+function formatWaktu(ms){
+  const s=Math.max(0,Math.floor(ms/1000));
+  const h=Math.floor(s/3600), m=Math.floor(s%3600/60), d=s%60;
+  return [h,m,d].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+function tick(){
+  const sisa=deadline-Date.now();
+  const el=document.getElementById("timer");
+  if(sisa<=0){
+    el.textContent="00:00:00";
+    clearInterval(timerId);
+    kumpulkanUjian(true);
+    return;
+  }
+  el.textContent=formatWaktu(sisa);
+  el.classList.toggle("kritis",sisa<=5*60*1000);
+}
+
+function mulaiTimer(){
+  if(timerId)clearInterval(timerId);
+  tick();
+  timerId=setInterval(tick,1000);
+}
+
+/* ---------- penilaian ---------- */
+function skorPGK(jawab,kunci){
+  if(!Array.isArray(jawab)||jawab.length===0)return 0;
+  if(jawab.length>2)return 0;
+  const salah=jawab.filter(x=>!kunci.includes(x)).length;
+  const kurang=kunci.filter(x=>!jawab.includes(x)).length;
+  const error=salah+kurang;
+  if(error===0)return 4;
+  if(error===1)return 2;
+  return 0;
+}
+
+async function kumpulkanUjian(otomatis=false){
+  if(sedangMengumpulkan)return;
+  if(!otomatis){
+    const yakin=confirm("Apakah kamu yakin ingin mengumpulkan jawaban? Setelah dikumpulkan, jawaban tidak dapat diubah.");
+    if(!yakin)return;
+  }
+  sedangMengumpulkan=true;
+  ujianAktif=false;
+  if(timerId)clearInterval(timerId);
+
+  const absen=absenAktif;
+  const nama=document.getElementById("nama").value;
+
+  let pgBenar=0;
+  for(let i=1;i<=20;i++){
+    if(getJawaban(i)===kunciPG[`q${i}`])pgBenar++;
+  }
+  const nilaiPG=pgBenar*3;
+
+  let nilaiPGK=0;
+  let pgkBenar=0;
+  for(let i=21;i<=25;i++){
+    const skor=skorPGK(getJawaban(i),kunciPGK[`q${i}`]);
+    nilaiPGK+=skor;
+    if(skor===4)pgkBenar++;
+  }
+
+  const nilaiSementara=nilaiPG+nilaiPGK;
+
+  simpan(kunciLS("selesai",absen),"1");
+  hapus(kunciLS("jawab",absen));
+
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("resultPage").classList.add("active");
+  document.getElementById("resultName").textContent=`${nama} • No. Absen ${absen}`;
+  document.getElementById("finalScore").textContent=nilaiSementara;
+  document.getElementById("pgBenar").textContent=pgBenar;
+  document.getElementById("nilaiPG").textContent=nilaiPG;
+  document.getElementById("pgkNilai").textContent=nilaiPGK;
+  buatReview();
+
+  const dataJawaban={};
+  for(let i=1;i<=30;i++){
+    const j=getJawaban(i);
+    dataJawaban[`soal_${i}`]=Array.isArray(j)?j.join(","):j;
+  }
+
+  try{
+    await fetch(FORMSPREE_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        nama_siswa:nama,
+        no_absen:absen,
+        kelas_fase:"IV / B",
+        mata_pelajaran:"Bahasa Indonesia",
+        jenis_ujian:"Sumatif Akhir Semester Ganjil 2026/2027",
+        waktu_submit:new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}),
+        status:otomatis?"Dikumpulkan otomatis (waktu habis)":"Dikumpulkan manual",
+        nilai_sementara:nilaiSementara,
+        nilai_pg:nilaiPG,
+        nilai_pgk:nilaiPGK,
+        pilihan_ganda_benar:`${pgBenar}/20`,
+        pgk_benar_penuh:`${pgkBenar}/5`,
+        jawaban:JSON.stringify(dataJawaban)
+      })
+    });
+  }catch(error){console.log("Pengiriman Formspree gagal:",error)}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function buatReview(){
+  const review=document.getElementById("review");
+  review.innerHTML="";
+  for(let i=1;i<=20;i++){
+    const j=getJawaban(i);
+    const benar=j===kunciPG[`q${i}`];
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${j||"Tidak dijawab"}</strong></p>
+<p>Kunci: <strong>${kunciPG[`q${i}`]}</strong></p>
+<p class="${benar?"correct":"wrong"}">${benar?"✓ Benar":"✗ Salah"}</p>`;
+    review.appendChild(div);
+  }
+  for(let i=21;i<=25;i++){
+    const j=getJawaban(i);
+    const skor=skorPGK(j,kunciPGK[`q${i}`]);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${j.length?j.join(", "):"Tidak dijawab"}</strong></p>
+<p>Kunci: <strong>${kunciPGK[`q${i}`].join(", ")}</strong></p>
+<p class="${skor===4?"correct":"wrong"}">Skor: ${skor} / 4</p>`;
+    review.appendChild(div);
+  }
+  for(let i=26;i<=30;i++){
+    const j=getJawaban(i);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong><p>Jawaban kamu: <strong>${j.trim()?j:"Tidak dijawab"}</strong></p><p>Nilai: dinilai oleh guru</p>`;
+    review.appendChild(div);
+  }
+}
+
+/* ---------- mode ujian ketat ---------- */
+function tampilkanPeringatanKeamanan(){
+  const w=document.getElementById("securityWarning");
+  if(!w)return;
+  w.style.display="block";
+  clearTimeout(window.__warningTimer);
+  window.__warningTimer=setTimeout(()=>{w.style.display="none"},5000);
+}
+
+function kunciUjian(dariPemulihan=false){
+  ujianTerkunci=true;
+  if(!dariPemulihan&&absenAktif)simpan(kunciLS("kunci",absenAktif),"1");
+  document.getElementById("securityOverlay").style.display="flex";
+  const form=document.getElementById("examForm");
+  form.querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=true});
+  document.body.style.overflow="hidden";
+}
+
+function bukaDenganPassword(){
+  const password=document.getElementById("guruPassword").value;
+  const error=document.getElementById("passwordError");
+  if(password===PASSWORD_GURU){
+    ujianTerkunci=false;
+    ujianAktif=true;
+    pelanggaranKeluar=0;
+    simpan(kunciLS("pelanggaran",absenAktif),"0");
+    hapus(kunciLS("kunci",absenAktif));
+    document.getElementById("securityOverlay").style.display="none";
+    document.getElementById("guruPassword").value="";
+    error.style.display="none";
+    const form=document.getElementById("examForm");
+    form.querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=false});
+    document.body.style.overflow="";
+    updateProgress();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    error.style.display="block";
+  }
+}
+
+function deteksiKeluarHalaman(){
+  if(!ujianAktif||ujianTerkunci||sedangMengumpulkan)return;
+  if(document.visibilityState!=="hidden")return;
+  pelanggaranKeluar++;
+  simpan(kunciLS("pelanggaran",absenAktif),String(pelanggaranKeluar));
+  if(pelanggaranKeluar===1){
+    tampilkanPeringatanKeamanan();
+    alert("⚠️ Peringatan pertama!\n\nJangan keluar dari halaman ujian atau membuka aplikasi/browser lain untuk mencari jawaban.\n\nJika kamu keluar lagi, ujian akan dikunci.");
+  }else{
+    kunciUjian();
+    alert("Ujian dikunci karena kamu keluar dari halaman ujian lebih dari satu kali. Hubungi guru untuk membuka kembali.");
+  }
+}
+
+document.addEventListener("visibilitychange",deteksiKeluarHalaman);
+
+document.addEventListener("contextmenu",e=>{if(ujianAktif)e.preventDefault()});
+["copy","cut","paste"].forEach(ev=>{
+  document.addEventListener(ev,e=>{if(ujianAktif)e.preventDefault()});
+});
+document.addEventListener("keydown",e=>{
+  if(!ujianAktif)return;
+  const key=e.key.toLowerCase();
+  if(
+    e.ctrlKey||e.metaKey||key==="f12"
+  ){
+    e.preventDefault();
+  }
+});
+
+window.addEventListener("beforeunload",e=>{
+  if(ujianAktif&&!ujianTerkunci&&!sedangMengumpulkan){
+    e.preventDefault();
+    e.returnValue="";
+  }
+});
+
+document.addEventListener("change",onJawabanBerubah);
+document.addEventListener("input",onJawabanBerubah);
+
+tampilkanStatusJadwal();
+setInterval(tampilkanStatusJadwal,30000);
+</script>
+
+<div id="securityOverlay" style="display:none;position:fixed;inset:0;background:rgba(16,42,67,.97);z-index:99999;color:#fff;align-items:center;justify-content:center;text-align:center;padding:25px;">
+  <div style="max-width:520px;background:#fff;color:#172033;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
+    <div style="font-size:48px;margin-bottom:10px;">🔒</div>
+    <h2 style="margin:0 0 10px;color:#102a43;">UJIAN TERKUNCI</h2>
+    <p style="line-height:1.6;margin:0 0 18px;">
+      Kamu keluar dari halaman ujian lebih dari satu kali.
+      Hubungi Bu Guru untuk mendapatkan izin melanjutkan ujian.
+    </p>
+    <input id="guruPassword" type="password" placeholder="Masukkan password dari Bu Guru"
+      style="margin-bottom:10px;text-align:center;">
+    <button class="btn btn-primary" onclick="bukaDenganPassword()">BUKA UJIAN</button>
+    <p id="passwordError" style="display:none;color:#c0392b;font-weight:bold;margin:12px 0 0;">
+      Password salah.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
