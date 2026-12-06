@@ -454,6 +454,8 @@ Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa konek
 <br><br>
 <button class="btn btn-primary" onclick="kirimUlang()">KIRIM ULANG</button>
 </div>
+<br>
+<button class="btn btn-primary" onclick="kembaliKeAwal()">KEMBALI KE HALAMAN AWAL</button>
 </div>
 <div class="card"><h2>Jawaban Kamu</h2><div id="review"></div></div>
 </div>
@@ -464,7 +466,7 @@ Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa konek
 const ENDPOINT_NILAI="https://script.google.com/macros/s/AKfycbzdk-LqdWO9p0Bv_tO-VCVXsW3B3-bQg5zl0HvjthhVysq5IOH13BbDXiU62IoN95GtOw/exec";
 const PASSWORD_GURU="adjiii";
 
-// Waktu pengerjaan: 90 menit (sesuai jadwal 10.00–11.30 WIB)
+// Waktu pengerjaan: 90 menit
 const DURASI_MS=90*60*1000;
 
 const siswa={
@@ -603,6 +605,12 @@ function pulihkanJawaban(absen){
   }
 }
 
+function bersihkanFormUjian(){
+  document.getElementById("examForm").reset();
+  document.getElementById("examForm").querySelectorAll("textarea").forEach(t=>t.value="");
+  updateProgress();
+}
+
 function onJawabanBerubah(){
   if(!ujianAktif)return;
   updateProgress();
@@ -618,11 +626,6 @@ function mulaiUjian(){
 
   absenAktif=absen;
 
-  if(ambil(kunciLS("selesai",absen))){
-    alert("Kamu sudah mengumpulkan ujian ini. Ujian tidak dapat diulang.");
-    return;
-  }
-
   // Timer mulai saat pertama kali menekan MULAI, lalu tersimpan
   // sehingga refresh tidak mengulang waktu.
   let mulai=Number(ambil(kunciLS("mulai",absen))||0);
@@ -635,10 +638,24 @@ function mulaiUjian(){
   pulihkanJawaban(absen);
 
   document.getElementById("startPage").classList.remove("active");
+  document.getElementById("resultPage").classList.remove("active");
   document.getElementById("examPage").classList.add("active");
   ujianAktif=true;
+  sedangMengumpulkan=false;
   updateProgress();
   mulaiTimer();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function kembaliKeAwal(){
+  document.getElementById("resultPage").classList.remove("active");
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("startPage").classList.add("active");
+  document.getElementById("absen").value="";
+  document.getElementById("nama").value="";
+  document.getElementById("welcomeName").textContent="Peserta Didik!";
+  bersihkanFormUjian();
+  dataKirim=null;
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -777,7 +794,8 @@ async function kirimKeGuru(){
     if(!res.ok)throw new Error("HTTP "+res.status);
     const hasil=await res.json();
     if(!hasil.ok)throw new Error("Server menolak data");
-    simpan(kunciLS("selesai",absen),"1");
+    // Bersihkan sisa ujian di perangkat supaya bisa mengulang dari awal
+    hapus(kunciLS("mulai",absen));
     hapus(kunciLS("jawab",absen));
     document.getElementById("pesanGagal").style.display="none";
   }catch(error){
