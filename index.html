@@ -93,7 +93,7 @@ input[readonly],select:disabled{background:#f1f3f5;color:#333}
 <div class="info-box"><strong>5</strong><span>Uraian</span></div>
 </div>
 
-<div class="status-jadwal" id="statusJadwal">Memuat jadwal...</div>
+<div class="status-jadwal">Waktu pengerjaan: <b>90 menit</b>. Timer mulai berjalan saat kamu menekan MULAI UJIAN.</div>
 
 <div class="form-group">
 <label for="absen">No. Absen</label>
@@ -464,9 +464,7 @@ Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa konek
 const ENDPOINT_NILAI="https://script.google.com/macros/s/AKfycbzdk-LqdWO9p0Bv_tO-VCVXsW3B3-bQg5zl0HvjthhVysq5IOH13BbDXiU62IoN95GtOw/exec";
 const PASSWORD_GURU="adjiii";
 
-// Jadwal: Senin, 7 Desember 2026, 10.00–11.30 WIB
-const BUKA_UJIAN=new Date("2026-12-07T10:00:00+07:00");
-const TUTUP_UJIAN=new Date("2026-12-07T11:30:00+07:00");
+// Waktu pengerjaan: 90 menit (sesuai jadwal 10.00–11.30 WIB)
 const DURASI_MS=90*60*1000;
 
 const siswa={
@@ -537,26 +535,13 @@ function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function ambil(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function hapus(k){try{localStorage.removeItem(k)}catch(e){}}
 
-/* ---------- jadwal ---------- */
-function tampilkanStatusJadwal(){
-  const el=document.getElementById("statusJadwal");
-  const now=Date.now();
-  if(now<BUKA_UJIAN.getTime()){
-    el.textContent="Ujian belum dibuka. Dibuka Senin, 7 Desember 2026 pukul 10.00 WIB.";
-  }else if(now>=TUTUP_UJIAN.getTime()){
-    el.textContent="Waktu ujian sudah ditutup (pukul 11.30 WIB).";
-  }else{
-    el.textContent="Ujian sedang berlangsung. Durasi 90 menit, paling lambat selesai pukul 11.30 WIB.";
-  }
-}
-
+/* ---------- pilih absen ---------- */
 function pilihAbsen(){
   const absen=document.getElementById("absen").value;
   const nama=document.getElementById("nama");
   const welcome=document.getElementById("welcomeName");
   if(absen&&siswa[absen]){nama.value=siswa[absen];welcome.textContent=siswa[absen]}
   else{nama.value="";welcome.textContent="Peserta Didik!"}
-  tampilkanStatusJadwal();
 }
 
 /* ---------- membaca & menyimpan jawaban ---------- */
@@ -638,16 +623,15 @@ function mulaiUjian(){
     return;
   }
 
-  const now=Date.now();
+  // Timer mulai saat pertama kali menekan MULAI, lalu tersimpan
+  // sehingga refresh tidak mengulang waktu.
   let mulai=Number(ambil(kunciLS("mulai",absen))||0);
   if(!mulai){
-    if(now<BUKA_UJIAN.getTime()){alert("Ujian belum dibuka.");return}
-    if(now>=TUTUP_UJIAN.getTime()){alert("Waktu ujian sudah ditutup.");return}
-    mulai=now;
+    mulai=Date.now();
     simpan(kunciLS("mulai",absen),String(mulai));
   }
+  deadline=mulai+DURASI_MS;
 
-  deadline=Math.min(mulai+DURASI_MS,TUTUP_UJIAN.getTime());
   pulihkanJawaban(absen);
 
   document.getElementById("startPage").classList.remove("active");
@@ -902,9 +886,6 @@ window.addEventListener("beforeunload",e=>{
 
 document.addEventListener("change",onJawabanBerubah);
 document.addEventListener("input",onJawabanBerubah);
-
-tampilkanStatusJadwal();
-setInterval(tampilkanStatusJadwal,30000);
 </script>
 
 <div id="securityOverlay" style="display:none;position:fixed;inset:0;background:rgba(16,42,67,.97);z-index:99999;color:#fff;align-items:center;justify-content:center;text-align:center;padding:25px;">
